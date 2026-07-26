@@ -1,0 +1,24 @@
+---
+- name: Install MySQL client
+  ansible.builtin.apt:
+    name: mysql-client
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# Password is passed via the MYSQL_PWD environment variable and no_log hides
+# the task details, so the secret never appears in Ansible output or logs.
+- name: Verify connectivity to the RDS MySQL instance
+  ansible.builtin.command: >
+    mysql -h {{ db_host }} -u {{ db_user }}
+    --connect-timeout=10
+    -e "SELECT VERSION() AS mysql_version, NOW() AS server_time;"
+  environment:
+    MYSQL_PWD: "{{ db_password }}"
+  register: rds_check
+  changed_when: false
+  no_log: true
+
+- name: Show the RDS connectivity result
+  ansible.builtin.debug:
+    msg: "Connected to RDS at {{ db_host }} — {{ rds_check.stdout_lines }}"

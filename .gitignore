@@ -1,0 +1,22 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# SSH keys — never commit private keys
+*.pem
+*.key
+id_rsa*
+!id_rsa*.pub
+
+# Ansible
+*.retry
+
+# OS noise
+.DS_Store
+Thumbs.db

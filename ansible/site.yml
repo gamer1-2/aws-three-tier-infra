@@ -1,0 +1,16 @@
+---
+- name: Configure web servers (Nginx + sample app + MySQL client)
+  hosts: webservers
+  become: true
+
+  pre_tasks:
+    - name: Ensure the database password was provided
+      ansible.builtin.assert:
+        that: db_password is defined
+        fail_msg: >-
+          db_password is not set. Run:
+          ansible-playbook site.yml -e "db_password=YourRdsPassword"
+
+  roles:
+    - nginx
+    - mysql_client

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three-Tier App | {{ ansible_hostname }}</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 3rem 4rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    .ok { color: #4ade80; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: #334155;
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      margin: 0.25rem;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Highly Available Three-Tier Architecture</h1>
+    <p class="ok">Provisioned with Terraform &middot; Configured with Ansible</p>
+    <p>
+      <span class="badge">Server: {{ ansible_hostname }}</span>
+      <span class="badge">Private IP: {{ ansible_default_ipv4.address }}</span>
+    </p>
+{% if groups['webservers'] | length > 1 %}
+    <p>Refresh this page to watch the Application Load Balancer alternate between web servers.</p>
+{% else %}
+    <p>Served through the Application Load Balancer &middot; single web server (free-plan vCPU limit) &middot; scales with <code>web_instance_count</code>.</p>
+{% endif %}
+  </div>
+</body>
+</html>

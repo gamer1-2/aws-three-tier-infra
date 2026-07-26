@@ -1,0 +1,21 @@
+# Example only — the real inventory/hosts.ini is generated automatically
+# by `terraform apply` (see terraform/inventory.tf). It looks like this:
+
+[bastion]
+54.210.10.20
+
+[webservers]
+10.0.11.25
+10.0.12.140
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+[webservers:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ProxyCommand="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/id_rsa -W %h:%p -q ubuntu@54.210.10.20"'
+
+# Database connection details (the password is passed at runtime with -e)
+db_host=three-tier-mysql.abc123xyz.us-east-1.rds.amazonaws.com
+db_name=appdb
+db_user=admin
